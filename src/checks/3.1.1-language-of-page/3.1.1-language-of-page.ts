@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import { PageCheck } from '../../types'
 import { detectDominantLanguage, getPrimaryLanguage, isSameLanguage } from '../../utils/language'
 
@@ -14,9 +15,8 @@ export default {
     if (!htmlLanguage) {
       return {
         status: 'FAILED',
-        details: 'Could not find lang attribute on <html>',
-        recommendations:
-          'Add `lang` attribute to the root `<html>` element using a valid BCP 47 code (e.g., `<html lang="en">` for English or `<html lang="et-EE">` for Estonian)'
+        details: t('checks.3_1_1.no_lang_attribute.details'),
+        recommendations: t('checks.3_1_1.no_lang_attribute.recommendations')
       }
     }
 
@@ -33,29 +33,22 @@ export default {
     if (!dominantLanguage) {
       return {
         status: 'REVIEW_NEEDED',
-        details: 'Could not detect dominant language from page text',
-        recommendations:
-          'Detection failed due to either insufficient text content or unreliable language detection library results. Please manually verify that page content language matches the <html lang> attribute'
+        details: t('checks.3_1_1.undetectable_language.details'),
+        recommendations: t('checks.3_1_1.undetectable_language.recommendations')
       }
     }
 
     if (!isSameLanguage(primaryHtmlLanguage, dominantLanguage)) {
       return {
         status: 'REVIEW_NEEDED',
-        details: {
-          htmlLanguage,
-          dominantLanguage
-        },
-        recommendations: `Review and align HTML lang attribute with actual page content language. Choose correct BCP 47 code: <html lang="${dominantLanguage}"> or adjust content to match existing declaration.`
+        details: { htmlLanguage, dominantLanguage },
+        recommendations: t('checks.3_1_1.language_mismatch.recommendations', { dominantLanguage })
       }
     }
 
     return {
       status: 'PASSED',
-      details: {
-        htmlLanguage,
-        dominantLanguage
-      }
+      details: { htmlLanguage, dominantLanguage }
     }
   }
 } satisfies PageCheck

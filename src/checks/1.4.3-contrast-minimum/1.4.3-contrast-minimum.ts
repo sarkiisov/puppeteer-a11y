@@ -2,6 +2,7 @@ import { ElementHandle } from 'puppeteer-core'
 import { PageCheck } from '../../types'
 import { contrastRatio } from '../../utils/contrast'
 import { getElementSelector } from '../../utils/puppeteer'
+import { t } from 'i18next'
 
 export default {
   id: '1.4.3',
@@ -78,14 +79,13 @@ export default {
       return {
         status: 'FAILED',
         details: contrastViolations,
-        recommendations:
-          'Text elements must have a contrast ratio of at least 4.5:1 against their background'
+        recommendations: t('checks.1_4_3.has_contrast_violations.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details: 'All evaluated text elements meet the minimum contrast ratio requirement of 4.5:1'
+      details: t('checks.1_4_3.no_contrast_violations.details')
     }
   }
 } satisfies PageCheck

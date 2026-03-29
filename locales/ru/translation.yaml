@@ -1,0 +1,55 @@
+checks:
+  1_1_1:
+    has_images_without_alt:
+      recommendations_one: ""
+      recommendations_few: ""
+      recommendations_many: ""
+      recommendations_other: ""
+    no_images_without_alt:
+      details: ""
+      recommendations: ""
+  1_2_2:
+    has_videos_without_captions:
+      recommendations: ""
+    no_videos_without_captions:
+      details: ""
+      recommendations: ""
+  1_4_12:
+    has_problematic_elements:
+      recommendations: ""
+    no_problematic_elements:
+      details: ""
+  1_4_3:
+    has_contrast_violations:
+      recommendations: ""
+    no_contrast_violations:
+      details: ""
+  1_4_4:
+    has_problematic_elements:
+      recommendations: ""
+    no_problematic_elements:
+      details: ""
+  2_4_2:
+    non_descriptive_title:
+      recommendations: ""
+  2_4_7:
+    has_elements_without_visible_focus:
+      recommendations: ""
+    no_elements_without_visible_focus:
+      details: ""
+  3_1_1:
+    language_mismatch:
+      recommendations: ""
+    no_lang_attribute:
+      details: ""
+      recommendations: ""
+    undetectable_language:
+      details: ""
+      recommendations: ""
+  3_1_2:
+    has_language_mismatches:
+      recommendations: ""
+    no_lang_elements:
+      details: ""
+    no_language_mismatches:
+      details: ""

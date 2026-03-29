@@ -1,6 +1,7 @@
 import { ElementHandle } from 'puppeteer-core'
 import { PageCheck } from '../../types'
 import { getElementSelector } from '../../utils/puppeteer'
+import { t } from 'i18next'
 
 declare global {
   interface Window {
@@ -35,16 +36,16 @@ export default {
       return {
         status: 'FAILED',
         details: imagesWithoutAlt,
-        recommendations: `Add the alt attribute for ${imagesWithoutAlt.length} image(-s). Alt text should briefly and meaningfully describe the content or purpose of the image`
+        recommendations: t('checks.1_1_1.has_images_without_alt.recommendations', {
+          count: imagesWithoutAlt.length
+        })
       }
     }
 
     return {
       status: 'REVIEW_NEEDED',
-      details:
-        'Some non-text content may lack meaningful alternative text, including images, icons, buttons, SVGs, and other visual media',
-      recommendations:
-        'Provide descriptive alt text, labels, or ARIA attributes. Manual review is needed for complex or decorative content'
+      details: t('checks.1_1_1.no_images_without_alt.details'),
+      recommendations: t('checks.1_1_1.no_images_without_alt.recommendations')
     }
   }
 } satisfies PageCheck

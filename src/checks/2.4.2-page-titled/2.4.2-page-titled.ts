@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import { PageCheck } from '../../types'
 
 export default {
@@ -39,19 +40,14 @@ export default {
     if (isLikelyNonDescriptive) {
       return {
         status: 'REVIEW_NEEDED',
-        details: {
-          title: trimmedTitle
-        },
-        recommendations:
-          'Ensure the page title is descriptive and clearly identifies the page purpose or content'
+        details: { title: trimmedTitle },
+        recommendations: t('checks.2_4_2.non_descriptive_title.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details: {
-        title: trimmedTitle
-      }
+      details: { title: trimmedTitle }
     }
   }
 } satisfies PageCheck

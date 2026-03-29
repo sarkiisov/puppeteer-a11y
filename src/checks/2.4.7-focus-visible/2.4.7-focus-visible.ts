@@ -1,6 +1,7 @@
 import { ElementHandle } from 'puppeteer-core'
 import { PageCheck } from '../../types'
 import { getElementSelector } from '../../utils/puppeteer'
+import { t } from 'i18next'
 
 export default {
   id: '2.4.7',
@@ -54,15 +55,13 @@ export default {
       return {
         status: 'FAILED',
         details: elementsWithoutVisibleFocus,
-        recommendations:
-          'Keyboard focus indicator must be visible for all focusable elements, ensure outline, box-shadow, or border are applied with non-zero values'
+        recommendations: t('checks.2_4_7.has_elements_without_visible_focus.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details:
-        'All focusable elements have a visible focus indicator with proper outline, box-shadow, or border'
+      details: t('checks.2_4_7.no_elements_without_visible_focus.details')
     }
   }
 } satisfies PageCheck

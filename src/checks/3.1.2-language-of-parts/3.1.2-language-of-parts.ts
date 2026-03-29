@@ -2,6 +2,7 @@ import { ElementHandle } from 'puppeteer-core'
 import { PageCheck } from '../../types'
 import { detectDominantLanguage, getPrimaryLanguage, isSameLanguage } from '../../utils/language'
 import { getElementSelector } from '../../utils/puppeteer'
+import { t } from 'i18next'
 
 export default {
   id: '3.1.2',
@@ -32,7 +33,7 @@ export default {
     if (elementsWithLang.length === 0) {
       return {
         status: 'PASSED',
-        details: 'No elements with a lang attribute other than <html> were found'
+        details: t('checks.3_1_2.no_lang_elements.details')
       }
     }
 
@@ -69,15 +70,13 @@ export default {
       return {
         status: 'REVIEW_NEEDED',
         details: issues,
-        recommendations:
-          'Ensure that the lang attribute of each element correctly reflects the language of its text content using valid BCP 47 language codes'
+        recommendations: t('checks.3_1_2.has_language_mismatches.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details:
-        'All elements with a lang attribute appear to match the detected language of their text content'
+      details: t('checks.3_1_2.no_language_mismatches.details')
     }
   }
 } satisfies PageCheck

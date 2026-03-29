@@ -1,6 +1,7 @@
 import { ElementHandle } from 'puppeteer-core'
 import { PageCheck } from '../../types'
 import { getElementSelector } from '../../utils/puppeteer'
+import { t } from 'i18next'
 
 export default {
   id: '1.2.2',
@@ -32,16 +33,14 @@ export default {
       return {
         status: 'REVIEW_NEEDED',
         details: videosWithoutCaptions,
-        recommendations:
-          'Video elements must have HTML built-in captions for prerecorded audio content'
+        recommendations: t('checks.1_2_2.has_videos_without_captions.recommendations')
       }
     }
 
     return {
       status: 'REVIEW_NEEDED',
-      details: 'All videos with audio have HTML built-in captions',
-      recommendations:
-        'Manual review is needed to confirm that the captions provide full and accurate accessibility for the video(-s)'
+      details: t('checks.1_2_2.no_videos_without_captions.details'),
+      recommendations: t('checks.1_2_2.no_videos_without_captions.recommendations')
     }
   }
 } satisfies PageCheck

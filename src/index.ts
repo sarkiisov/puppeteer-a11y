@@ -4,42 +4,53 @@ import { program } from 'commander'
 import { launchBrowser } from './browser'
 import { runPageChecks } from './utils/check'
 import checks from './checks'
+import { initI18next } from './i18next'
+import { t } from 'i18next'
 
-program.name('puppeteer-a11y')
+async function main() {
+  await initI18next()
 
-program
-  .command('screenshot')
-  .argument('<url>', 'URL to visit')
-  .option('-o, --output <file>', 'Output screenshot file', 'screenshot.png')
-  .action(async (url: string, options: any) => {
-    const browser = await launchBrowser()
-    const page = await browser.newPage()
+  program.name('puppeteer-a11y')
 
-    await page.goto(url, { waitUntil: 'networkidle2' })
+  program
+    .command('screenshot')
+    .argument('<url>', 'URL to visit')
+    .option('-o, --output <file>', 'Output screenshot file', 'screenshot.png')
+    .action(async (url: string, options: any) => {
+      const browser = await launchBrowser()
+      const page = await browser.newPage()
 
-    const outputPath = path.resolve(options.output)
+      await page.goto(url, { waitUntil: 'networkidle2' })
 
-    await page.screenshot({ path: outputPath })
+      const outputPath = path.resolve(options.output)
 
-    console.log(`Screenshot saved to ${outputPath}`)
+      await page.screenshot({ path: outputPath })
 
-    await browser.close()
-  })
+      console.log(`Screenshot saved to ${outputPath}`)
 
-program
-  .command('run')
-  .argument('<url>', 'URL to visit')
-  .action(async (url: string) => {
-    const browser = await launchBrowser()
-    const page = await browser.newPage()
+      await browser.close()
+    })
 
-    await page.goto(url, { waitUntil: 'networkidle2' })
+  program
+    .command('run')
+    .argument('<url>', 'URL to visit')
+    .action(async (url: string) => {
+      const browser = await launchBrowser()
+      const page = await browser.newPage()
 
-    const pageCheckResults = await runPageChecks(page, checks)
+      await page.goto(url, { waitUntil: 'networkidle2' })
 
-    console.log(JSON.stringify(pageCheckResults, null, 2))
+      const pageCheckResults = await runPageChecks(page, checks)
 
-    await browser.close()
-  })
+      console.log(JSON.stringify(pageCheckResults, null, 2))
 
-program.parse(process.argv)
+      await browser.close()
+    })
+
+  program.parse(process.argv)
+}
+
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})

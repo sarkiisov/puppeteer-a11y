@@ -1,6 +1,7 @@
 import { ElementHandle } from 'puppeteer-core'
 import { PageCheck } from '../../types'
 import { getElementSelector } from '../../utils/puppeteer'
+import { t } from 'i18next'
 
 export default {
   id: '1.4.4',
@@ -89,15 +90,13 @@ export default {
       return {
         status: 'FAILED',
         details: problematicElements,
-        recommendations:
-          'Text elements must be resizable up to 200 percent without being clipped or overlapping other content'
+        recommendations: t('checks.1_4_4.has_problematic_elements.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details:
-        'Text can be resized to 200 percent without visible clipping or loss of functionality'
+      details: t('checks.1_4_4.no_problematic_elements.details')
     }
   }
 } satisfies PageCheck
