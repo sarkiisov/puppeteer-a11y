@@ -5,12 +5,9 @@ import { launchBrowser } from './browser'
 import { runPageChecks } from './utils/check'
 import checks from './checks'
 import { initI18next } from './i18next'
-import { t } from 'i18next'
 
 async function main() {
-  await initI18next()
-
-  program.name('puppeteer-a11y')
+  program.name('puppeteer-a11y').option('-l, --lang <lang>', 'language: ru or en')
 
   program
     .command('screenshot')
@@ -48,6 +45,10 @@ async function main() {
     })
 
   program.parse(process.argv)
+
+  const { lang } = program.opts()
+
+  await initI18next(lang)
 }
 
 main().catch((err) => {

@@ -79,13 +79,13 @@ export default {
       return {
         status: 'FAILED',
         details: contrastViolations,
-        recommendations: t('checks.1_4_3.has_contrast_violations.recommendations')
+        recommendations: t('checks.c1_4_3.has_contrast_violations.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details: t('checks.1_4_3.no_contrast_violations.details')
+      details: t('checks.c1_4_3.no_contrast_violations.details')
     }
   }
 } satisfies PageCheck

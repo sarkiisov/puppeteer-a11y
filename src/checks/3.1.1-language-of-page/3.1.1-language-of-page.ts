@@ -15,8 +15,8 @@ export default {
     if (!htmlLanguage) {
       return {
         status: 'FAILED',
-        details: t('checks.3_1_1.no_lang_attribute.details'),
-        recommendations: t('checks.3_1_1.no_lang_attribute.recommendations')
+        details: t('checks.c3_1_1.no_lang_attribute.details'),
+        recommendations: t('checks.c3_1_1.no_lang_attribute.recommendations')
       }
     }
 
@@ -33,8 +33,8 @@ export default {
     if (!dominantLanguage) {
       return {
         status: 'REVIEW_NEEDED',
-        details: t('checks.3_1_1.undetectable_language.details'),
-        recommendations: t('checks.3_1_1.undetectable_language.recommendations')
+        details: t('checks.c3_1_1.undetectable_language.details'),
+        recommendations: t('checks.c3_1_1.undetectable_language.recommendations')
       }
     }
 
@@ -42,7 +42,7 @@ export default {
       return {
         status: 'REVIEW_NEEDED',
         details: { htmlLanguage, dominantLanguage },
-        recommendations: t('checks.3_1_1.language_mismatch.recommendations', { dominantLanguage })
+        recommendations: t('checks.c3_1_1.language_mismatch.recommendations', { dominantLanguage })
       }
     }
 

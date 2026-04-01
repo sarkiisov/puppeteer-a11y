@@ -33,7 +33,7 @@ export default {
     if (elementsWithLang.length === 0) {
       return {
         status: 'PASSED',
-        details: t('checks.3_1_2.no_lang_elements.details')
+        details: t('checks.c3_1_2.no_lang_elements.details')
       }
     }
 
@@ -70,13 +70,13 @@ export default {
       return {
         status: 'REVIEW_NEEDED',
         details: issues,
-        recommendations: t('checks.3_1_2.has_language_mismatches.recommendations')
+        recommendations: t('checks.c3_1_2.has_language_mismatches.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details: t('checks.3_1_2.no_language_mismatches.details')
+      details: t('checks.c3_1_2.no_language_mismatches.details')
     }
   }
 } satisfies PageCheck

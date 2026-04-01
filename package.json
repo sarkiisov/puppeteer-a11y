@@ -9,7 +9,9 @@
     "build": "tsc",
     "start": "node --env-file=.env dist/index.js",
     "test": "vitest",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "i18next:status": "i18next-cli status",
+    "i18next:extract": "i18next-cli extract"
   },
   "keywords": [],
   "author": "",

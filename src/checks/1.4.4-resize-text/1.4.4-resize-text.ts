@@ -90,13 +90,13 @@ export default {
       return {
         status: 'FAILED',
         details: problematicElements,
-        recommendations: t('checks.1_4_4.has_problematic_elements.recommendations')
+        recommendations: t('checks.c1_4_4.has_problematic_elements.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details: t('checks.1_4_4.no_problematic_elements.details')
+      details: t('checks.c1_4_4.no_problematic_elements.details')
     }
   }
 } satisfies PageCheck

@@ -33,14 +33,14 @@ export default {
       return {
         status: 'REVIEW_NEEDED',
         details: videosWithoutCaptions,
-        recommendations: t('checks.1_2_2.has_videos_without_captions.recommendations')
+        recommendations: t('checks.c1_2_2.has_videos_without_captions.recommendations')
       }
     }
 
     return {
       status: 'REVIEW_NEEDED',
-      details: t('checks.1_2_2.no_videos_without_captions.details'),
-      recommendations: t('checks.1_2_2.no_videos_without_captions.recommendations')
+      details: t('checks.c1_2_2.no_videos_without_captions.details'),
+      recommendations: t('checks.c1_2_2.no_videos_without_captions.recommendations')
     }
   }
 } satisfies PageCheck

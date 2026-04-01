@@ -41,7 +41,7 @@ export default {
       return {
         status: 'REVIEW_NEEDED',
         details: { title: trimmedTitle },
-        recommendations: t('checks.2_4_2.non_descriptive_title.recommendations')
+        recommendations: t('checks.c2_4_2.non_descriptive_title.recommendations')
       }
     }
 

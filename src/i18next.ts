@@ -6,7 +6,7 @@ import path from 'node:path'
 export async function initI18next(lng?: string) {
   await i18next.use(FsBackend).init({
     lng,
-    fallbackLng: 'en',
+    fallbackLng: 'ru',
     backend: {
       loadPath: path.join(__dirname, '../locales/{{lng}}/{{ns}}.yaml'),
       parse: (data: string) => parse(data)

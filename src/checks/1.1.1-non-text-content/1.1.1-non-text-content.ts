@@ -36,7 +36,7 @@ export default {
       return {
         status: 'FAILED',
         details: imagesWithoutAlt,
-        recommendations: t('checks.1_1_1.has_images_without_alt.recommendations', {
+        recommendations: t('checks.c1_1_1.has_images_without_alt.recommendations', {
           count: imagesWithoutAlt.length
         })
       }
@@ -44,8 +44,8 @@ export default {
 
     return {
       status: 'REVIEW_NEEDED',
-      details: t('checks.1_1_1.no_images_without_alt.details'),
-      recommendations: t('checks.1_1_1.no_images_without_alt.recommendations')
+      details: t('checks.c1_1_1.no_images_without_alt.details'),
+      recommendations: t('checks.c1_1_1.no_images_without_alt.recommendations')
     }
   }
 } satisfies PageCheck

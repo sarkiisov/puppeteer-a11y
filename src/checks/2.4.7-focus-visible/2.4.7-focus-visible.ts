@@ -55,13 +55,13 @@ export default {
       return {
         status: 'FAILED',
         details: elementsWithoutVisibleFocus,
-        recommendations: t('checks.2_4_7.has_elements_without_visible_focus.recommendations')
+        recommendations: t('checks.c2_4_7.has_elements_without_visible_focus.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details: t('checks.2_4_7.no_elements_without_visible_focus.details')
+      details: t('checks.c2_4_7.no_elements_without_visible_focus.details')
     }
   }
 } satisfies PageCheck

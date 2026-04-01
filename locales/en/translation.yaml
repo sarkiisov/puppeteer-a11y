@@ -1,41 +1,41 @@
 checks:
-  1_1_1:
+  c1_1_1:
     has_images_without_alt:
       recommendations_one: Add the alt attribute for {{count}} image. Alt text should briefly and meaningfully describe the content or purpose of the image
       recommendations_other: Add the alt attribute for {{count}} images. Alt text should briefly and meaningfully describe the content or purpose of the image
     no_images_without_alt:
       details: Some non-text content may lack meaningful alternative text, including images, icons, buttons, SVGs, and other visual media
       recommendations: Provide descriptive alt text, labels, or ARIA attributes. Manual review is needed for complex or decorative content
-  1_2_2:
+  c1_2_2:
     has_videos_without_captions:
       recommendations: Video elements must have HTML built-in captions for prerecorded audio content
     no_videos_without_captions:
       details: All videos with audio have HTML built-in captions
       recommendations: Manual review is needed to confirm that the captions provide full and accurate accessibility for the video(-s)
-  1_4_12:
+  c1_4_12:
     has_problematic_elements:
       recommendations: Ensure that increasing line height, paragraph spacing, letter spacing, and word spacing does not cause text to be clipped, overlapped, or hidden. Avoid fixed heights and overflow:hidden on text containers
     no_problematic_elements:
       details: Applying WCAG-required text spacings did not cause visible content clipping or layout issues
-  1_4_3:
+  c1_4_3:
     has_contrast_violations:
       recommendations: Text elements must have a contrast ratio of at least 4.5:1 against their background
     no_contrast_violations:
       details: All evaluated text elements meet the minimum contrast ratio requirement of 4.5:1
-  1_4_4:
+  c1_4_4:
     has_problematic_elements:
       recommendations: Text elements must be resizable up to 200 percent without being clipped or overlapping other content
     no_problematic_elements:
       details: Text can be resized to 200 percent without visible clipping or loss of functionality
-  2_4_2:
+  c2_4_2:
     non_descriptive_title:
       recommendations: Ensure the page title is descriptive and clearly identifies the page purpose or content
-  2_4_7:
+  c2_4_7:
     has_elements_without_visible_focus:
       recommendations: Keyboard focus indicator must be visible for all focusable elements, ensure outline, box-shadow, or border are applied with non-zero values
     no_elements_without_visible_focus:
       details: All focusable elements have a visible focus indicator with proper outline, box-shadow, or border
-  3_1_1:
+  c3_1_1:
     language_mismatch:
       recommendations: 'Review and align HTML lang attribute with actual page content language. Choose correct BCP 47 code: <html lang="{{dominantLanguage}}"> or adjust content to match existing declaration'
     no_lang_attribute:
@@ -44,10 +44,12 @@ checks:
     undetectable_language:
       details: Could not detect dominant language from page text
       recommendations: Detection failed due to either insufficient text content or unreliable language detection library results. Please manually verify that page content language matches the <html lang> attribute
-  3_1_2:
+  c3_1_2:
     has_language_mismatches:
       recommendations: Ensure that the lang attribute of each element correctly reflects the language of its text content using valid BCP 47 language codes
     no_lang_elements:
       details: No elements with a lang attribute other than <html> were found
     no_language_mismatches:
       details: All elements with a lang attribute appear to match the detected language of their text content
+  сc3_1_2:
+    title: ''
