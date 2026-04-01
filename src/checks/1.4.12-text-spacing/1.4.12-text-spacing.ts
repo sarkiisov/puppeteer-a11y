@@ -1,6 +1,7 @@
 import { ElementHandle } from 'puppeteer-core'
 import { PageCheck } from '../../types'
 import { getElementSelector } from '../../utils/puppeteer'
+import { t } from 'i18next'
 
 export default {
   id: '1.4.12',
@@ -91,15 +92,13 @@ export default {
       return {
         status: 'REVIEW_NEEDED',
         details: problematicElements,
-        recommendations:
-          'Ensure that increasing line height, paragraph spacing, letter spacing, and word spacing does not cause text to be clipped, overlapped, or hidden. Avoid fixed heights and overflow:hidden on text containers'
+        recommendations: t('checks.c1_4_12.has_problematic_elements.recommendations')
       }
     }
 
     return {
       status: 'PASSED',
-      details:
-        'Applying WCAG-required text spacings did not cause visible content clipping or layout issues'
+      details: t('checks.c1_4_12.no_problematic_elements.details')
     }
   }
 } satisfies PageCheck

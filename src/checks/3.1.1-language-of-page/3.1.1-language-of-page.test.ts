@@ -22,7 +22,6 @@ describe('WCAG 3.1.1 – Language of Page', () => {
     const result = await check.run(page)
 
     expect(result.status).toBe('FAILED')
-    expect(result.details).toBe('Could not find lang attribute on <html>')
   })
 
   it('REVIEW_NEEDED when page has insufficient text for detection', async () => {
@@ -39,7 +38,6 @@ describe('WCAG 3.1.1 – Language of Page', () => {
     const result = await check.run(page)
 
     expect(result.status).toBe('REVIEW_NEEDED')
-    expect(result.details).toBe('Could not detect dominant language from page text')
   })
 
   it('PASSED when html lang is Russian and entire content is Russian', async () => {
