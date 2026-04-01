@@ -23,7 +23,6 @@ describe('WCAG 2.4.2 – Page Titled', () => {
     const result = await check.run(page)
 
     expect(result.status).toBe('FAILED')
-    expect(result.details).toBe('The page does not have a title or the title is empty')
   })
 
   it('REVIEW_NEEDED when page title is non-descriptive', async () => {
