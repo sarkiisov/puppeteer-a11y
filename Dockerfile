@@ -20,6 +20,8 @@ COPY tsconfig.json .
 
 COPY src ./src
 
+COPY locales ./locales
+
 RUN pnpm build
 
 RUN echo '#!/bin/bash\ncd /app && node dist/index.js "$@"' > /usr/local/bin/pa11y \

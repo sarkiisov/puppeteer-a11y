@@ -5,10 +5,10 @@
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "dev:cli": "cross-env ADAPTER=cli tsx --env-file=.env src/index.ts",
+    "dev:cli": "tsx --env-file=.env src/index.ts",
     "dev:http": "cross-env ADAPTER=http tsx --env-file=.env src/index.ts",
     "build": "tsc",
-    "start:cli": "cross-env ADAPTER=cli node --env-file=.env dist/index.js",
+    "start:cli": "node --env-file=.env dist/index.js",
     "start:http": "cross-env ADAPTER=http node --env-file=.env dist/index.js",
     "test": "vitest",
     "coverage": "vitest run --coverage",
